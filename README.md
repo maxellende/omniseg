@@ -4,9 +4,11 @@
 
 ### ICLR 2027
 
-Arthur Ndoko<sup>1,4</sup>, Maxellende Julienne<sup>1</sup>, Clément Rambour<sup>1</sup>, Mathieu De Craene<sup>4</sup>, <a href="https://thome.isir.upmc.fr/">Nicolas Thome</a><sup>2,1,3</sup>
+Arthur Ndoko<sup>1,2*</sup>, Maxellende Julienne<sup>2*</sup>, Clément Rambour<sup>2</sup>, Mathieu De Craene<sup>1</sup>, <a href="https://thome.isir.upmc.fr/">Nicolas Thome</a><sup>2,3,4</sup>
 
-<sup>1</sup>Sorbonne Université, CNRS, ISIR, F-75005 Paris, France &nbsp;&middot;&nbsp; <sup>2</sup>LLS, CNRS, Montreal, QC H2S 3H1 &nbsp;&middot;&nbsp; <sup>3</sup>Institut Universitaire de France (IUF) &nbsp;&middot;&nbsp; <sup>4</sup>Dassault Systèmes, France
+<sup>1</sup>Dassault Systèmes, France &nbsp;&middot;&nbsp; <sup>2</sup>Sorbonne Université, CNRS, ISIR, F-75005 Paris, France &nbsp;&middot;&nbsp; <sup>3</sup>LLS, CNRS, Montreal, QC H2S 3H1 &nbsp;&middot;&nbsp; <sup>4</sup>Institut Universitaire de France (IUF)
+
+<sup>*</sup>Equal contribution
 
 [![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://maxellende.github.io/omniseg-universal-med-seg/) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8c1b13.svg)](https://openreview.net/forum?id=tpC55b8vOJ) ![Weights](https://img.shields.io/badge/Weights-coming%20soon-lightgrey.svg) ![3D Slicer](https://img.shields.io/badge/3D%20Slicer%20plugin-coming%20soon-lightgrey.svg)
 
