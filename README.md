@@ -10,7 +10,7 @@ Arthur Ndoko<sup>1,2*</sup>, Maxellende Julienne<sup>2*</sup>, Clément Rambour<
 
 <sup>*</sup>Equal contribution
 
-[![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://maxellende.github.io/omniseg-universal-med-seg/) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8c1b13.svg)](https://openreview.net/forum?id=tpC55b8vOJ) ![Weights](https://img.shields.io/badge/Weights-coming%20soon-lightgrey.svg) ![3D Slicer](https://img.shields.io/badge/3D%20Slicer%20plugin-coming%20soon-lightgrey.svg)
+[![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://maxellende.github.io/omniseg-universal-med-seg/) [![arXiv](https://img.shields.io/badge/arXiv-2612.32294-b31b1b.svg)](https://arxiv.org/abs/2612.32294) ![Weights](https://img.shields.io/badge/Weights-coming%20soon-lightgrey.svg) ![3D Slicer](https://img.shields.io/badge/3D%20Slicer%20plugin-coming%20soon-lightgrey.svg)
 
 </div>
 
@@ -18,7 +18,7 @@ Arthur Ndoko<sup>1,2*</sup>, Maxellende Julienne<sup>2*</sup>, Clément Rambour<
 
 <div align="center">
 
-## Unlocking universal medical segmentation with in-context segmentation robust to spatial misalignment
+## Unlocking universal medical segmentation with in-context learning robust to spatial misalignment
 
 <img src="https://raw.githubusercontent.com/maxellende/omniseg-universal-med-seg/main/assets/CT_AMOS_seed58.png" width="100%" alt="Gradual registration of a context mask onto the query mask across the SpotBlocks, from L=4 to L=0, for a liver CT example from AMOS. The Dice between the warped context mask and the query mask rises from 0.76 to 0.96.">
 
@@ -36,12 +36,13 @@ Official implementation of **Local Attention Learns From Registration For In-Con
 > **TL;DR — In-context segmentation that aligns the context onto the query.**
 > In-Context Segmentation (ICS) uses a small set of annotated samples as a prompt and has proven to be a powerful paradigm for both domain and task generalization in medical image segmentation. However, current ICS models often assume that the query image and the provided context are spatially aligned, a condition frequently unmet in real-world clinical scenarios.
 >
-> **OmniSeg** dynamically aligns context and query representations. It outperforms state-of-the-art ICS methods by an average of **9.8 Dice points** against the best baseline across **10 held-out datasets**.
+> **OmniSeg** dynamically aligns context and query representations. It outperforms state-of-the-art ICS methods by an average of **9.8 Dice points** over the best baseline across **10 held-out datasets**.
 
 ## News & Updates
 
 - [ ] Release the code and pretrained weights.
 - [ ] Release the 3D Slicer plugin.
+- [x] Paper available on [arXiv](https://arxiv.org/abs/2612.32294).
 - [x] OmniSeg is accepted at ICLR 2027.
 
 ---
@@ -54,7 +55,7 @@ OmniSeg has two core contributions:
 - **Deep registration scheme**: supervises this attention with a registration loss.
 
 Our method better leverages the context set, which is crucial for out-of-distribution scenarios, and thus achieves strong generalization.
-Our approach paves the way for a new generation of spatially-aware ICS models.
+Our approach paves the way for a new generation of spatially aware ICS models.
 
 <div align="center">
 
@@ -108,9 +109,10 @@ Models are evaluated on **10 held-out datasets**, including PET, a modality neve
 | Tyche-TS | 47.3 | 68.7 | 54.1 | 50.4 | 19.1 | 60.7 | 93.1 | 93.4 | 84.3 | 89.0 | 54.1 |
 | UniverSeg | 53.8 | 71.6 | 59.9 | 58.3 | 9.2 | 58.7 | 91.6 | 93.2 | 84.4 | 87.0 | 59.7 |
 | MultiverSeg | 58.6 | 76.8 | 71.1 | 66.6 | 17.5 | 64.8 | 96.4 | 94.4 | 89.3 | **90.5** | 68.1 |
+| UniMedSeg | 43.7 | 64.1 | 54.9 | 56.8 | 18.9 | 44.7 | 82.5 | 82.2 | 73.3 | 85.8 | 54.5 |
 | **OmniSeg** | **63.1** | **83.1** | **83.0** | **79.3** | **28.9** | **67.4** | **97.0** | **94.9** | **91.8** | 90.3 | **77.9** |
 
-Dice score (higher is better) with 16 context examples. Baselines use their released pretrained weights. Best in bold. Average over all tasks. SegGPT on TS Muscles is computed on 10,000 samples. When MultiverSeg is retrained on our data with our setup, it reaches 72.0, and OmniSeg's gain is 5.9 points.
+Dice score (higher is better) with 16 context examples. Baselines use their released pretrained weights. Best in bold. SegGPT performance on TS Muscles is computed on 10,000 samples. The strongest baseline, MultiverSeg, still underperforms OmniSeg by 5.9 Dice points when retrained with the same data and recipe as ours.
 
 <div align="center">
 
@@ -119,3 +121,21 @@ Dice score (higher is better) with 16 context examples. Baselines use their rele
 *Predictions of OmniSeg and baselines on one example from each held-out dataset, with 16 context examples. The Dice score is shown in the corner of each prediction.*
 
 </div>
+
+---
+
+## Citation
+
+If you find our work useful, please cite our paper:
+
+```bibtex
+@misc{ndoko2026localattentionlearnsregistration,
+      title={Local Attention Learns From Registration For In-Context Medical Image Segmentation},
+      author={Arthur Ndoko and Maxellende Julienne and Clément Rambour and Mathieu De Craene and Nicolas Thome},
+      year={2026},
+      eprint={2612.32294},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.32294},
+}
+```
